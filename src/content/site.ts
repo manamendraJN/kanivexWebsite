@@ -228,7 +228,11 @@ export const pages = {
     description: 'AlderLatch is a software team in Athurugiriya, Sri Lanka that designs and builds custom systems for businesses.',
     h1: 'A software team in Athurugiriya',
     lead: 'AlderLatch designs and builds custom systems for businesses of every kind.',
-    story: '[Add the AlderLatch story here: when you started, who is behind AlderLatch, and why you build software for businesses.]',
+    story: [
+      'AlderLatch is a software team based in Athurugiriya, Sri Lanka. We design and build the systems a business runs on: stock, sales, payments, staff, customers, and anything else it needs to keep track of.',
+      'We see the same thing in business after business. Good teams lose hours to paper books, Excel sheets and messages, typing the same details again and again. Ready-made software rarely fits the way they really work, so we build systems that do.',
+      'Every project starts with listening. We learn how your team works day to day, then build a system around it, from a plantation and export company to an air conditioning sales and service business. After launch we stay with you for help, fixes and updates, because a business keeps changing and its software should too.',
+    ],
     whyTitle: 'Why custom software',
     why: [
       { title: 'It fits how you work', text: 'Ready-made software makes you change your process. A custom system is built around it.' },

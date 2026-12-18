@@ -13,7 +13,7 @@ const p = pages.about;
     <div class="wrap who">
       <h2 id="who-title">Who we are</h2>
       <div>
-        <p class="story">{p.story}</p>
+        <div class="story">{p.story.map((para) => <p>{para}</p>)}</div>
         <dl class="facts">
           <div><dt>Based in</dt><dd>{site.locality}, {site.country}</dd></div>
           <div><dt>What we do</dt><dd>Custom software for every kind of business</dd></div>
@@ -43,6 +43,7 @@ const p = pages.about;
 <style>
   .who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 48px; }
   .story { font-size: var(--lead); max-width: 52ch; }
+  .story p + p { margin-top: 1em; }
   .facts { margin: 32px 0 0; display: grid; gap: 0; border-top: 1px solid var(--color-line); }
   .facts div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
   dt { color: var(--color-muted); }
