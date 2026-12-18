@@ -105,7 +105,7 @@ const { hero, story, modules } = home;
   const stage = document.getElementById('stage') as HTMLElement;
   const canvas = document.getElementById('scene') as HTMLCanvasElement;
   const labels = [...story.querySelectorAll<HTMLElement>('.labels span')];
-  const steps = story.querySelector('.steps');
+  const steps = story.querySelector<HTMLElement>('.steps');
   if (reduce) { root.classList.add('rm'); if (steps) stage.after(steps); }
 
   // QA helper: ?p=0.5 freezes the story at that moment (used for screenshots)
