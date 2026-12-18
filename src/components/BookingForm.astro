@@ -1,0 +1,132 @@
+---
+// Free consultation booking. Sends to Web3Forms (set PUBLIC_WEB3FORMS_KEY in .env); you confirm by phone.
+import { form } from '../content/site';
+interface Props { id: string; tone?: 'dark' | 'light' }
+const { id, tone = 'light' } = Astro.props;
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const f = (name: string) => `${id}-${name}`;
+---
+
+<form class:list={['booking', `tone-${tone}`]} data-booking-form data-key={key} aria-describedby={f('privacy')}>
+  <div class="grid">
+    <div class="field">
+      <label for={f('name')}>Your name</label>
+      <input id={f('name')} name="name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for={f('business')}>Business name <span class="opt">(optional)</span></label>
+      <input id={f('business')} name="business" autocomplete="organization" />
+    </div>
+    <div class="field">
+      <label for={f('phone')}>Phone or WhatsApp number</label>
+      <input id={f('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+    </div>
+    <div class="field">
+      <label for={f('email')}>Email <span class="opt">(optional)</span></label>
+      <input id={f('email')} name="email" type="email" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for={f('date')}>Preferred day</label>
+      <input id={f('date')} name="date" type="date" required />
+    </div>
+    <div class="field">
+      <label for={f('time')}>Preferred time</label>
+      <select id={f('time')} name="time" required>
+        <option value="">Choose a time</option>
+        {form.times.map((t) => <option>{t}</option>)}
+      </select>
+    </div>
+    <div class="field full">
+      <label for={f('message')}>What would you like help with? <span class="opt">(optional)</span></label>
+      <textarea id={f('message')} name="message" rows="4"></textarea>
+    </div>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for={f('botcheck')}>Leave this empty</label>
+    <input id={f('botcheck')} type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="send">
+    <button class="btn" type="submit">{form.submit}</button>
+    <p class="privacy" id={f('privacy')}>{form.privacy}</p>
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+  .field { display: grid; gap: 8px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 0.95rem; font-weight: 500; }
+  .opt { font-weight: 400; opacity: 0.75; }
+  input, select, textarea {
+    width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 14px; font: inherit; font-size: 1rem;
+    border: 1px solid var(--color-line); background: var(--color-raised); color: var(--color-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea { resize: vertical; min-height: 112px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(169, 72, 42, 0.25); }
+  .tone-dark input, .tone-dark select, .tone-dark textarea { background: rgba(236, 239, 241, 0.06); border-color: var(--glass-line); color: var(--color-ink); color-scheme: dark; }
+  .tone-dark input:focus-visible, .tone-dark select:focus-visible, .tone-dark textarea:focus-visible { border-color: var(--color-ember); box-shadow: 0 0 0 3px rgba(227, 154, 114, 0.3); }
+  .tone-dark select option { background: var(--color-slate); color: var(--color-ink); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+  .privacy { font-size: var(--small); color: var(--color-muted); max-width: 34ch; }
+  .tone-dark .privacy { color: var(--color-ink-mute); }
+  .status:empty { display: none; }
+  .status { margin-top: 16px; padding: 12px 16px; border-radius: 12px; font-weight: 500; }
+  .status.ok { background: rgba(47, 125, 84, 0.12); color: #1f5c3c; }
+  .status.error { background: rgba(169, 72, 42, 0.12); color: #8a3a20; }
+  .tone-dark .status.ok { background: rgba(120, 200, 150, 0.14); color: #bfe8cd; }
+  .tone-dark .status.error { background: rgba(227, 154, 114, 0.16); color: #f6cdb6; }
+  button[disabled] { opacity: 0.7; cursor: progress; }
+  @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } .send .btn { width: 100%; } }
+</style>
+
+<script>
+  import { form as text } from '../content/site';
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const now = new Date();
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`; // local date, not UTC
+
+  document.querySelectorAll<HTMLFormElement>('[data-booking-form]').forEach((f) => {
+    f.querySelectorAll<HTMLInputElement>('input[type="date"]').forEach((i) => (i.min = today));
+    const status = f.querySelector<HTMLElement>('.status');
+    const btn = f.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const say = (msg: string, kind: 'ok' | 'error') => {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      status.textContent = msg;
+    };
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const data = new FormData(f);
+      if (data.get('botcheck')) return; // filled by a bot: drop quietly
+      const key = f.dataset.key;
+      if (!key) { say(text.notConnected, 'error'); return; }
+      if (btn) { btn.disabled = true; btn.textContent = text.sending; }
+      try {
+        const body: Record<string, string> = {};
+        data.forEach((v, k) => { if (k !== 'botcheck') body[k] = String(v); });
+        body.access_key = key;
+        body.subject = 'New consultation booking from the AlderLatch website';
+        body.from_name = 'AlderLatch website';
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error(json.message || res.statusText);
+        f.reset();
+        say(text.success, 'ok');
+      } catch {
+        say(text.error, 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = text.submit; }
+      }
+    });
+  });
+</script>

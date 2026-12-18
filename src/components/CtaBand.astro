@@ -1,0 +1,24 @@
+---
+import { home, cta, links } from '../content/site';
+---
+
+<section class="band dark glow grain section" data-header="dark" aria-labelledby="band-title">
+  <div class="wrap inner">
+    <div>
+      <h2 id="band-title">{home.conversion.h2}</h2>
+      <p class="lead">{home.conversion.lead}</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href={links.book}>{cta.main}</a>
+      <a class="chip" href={links.whatsapp}>WhatsApp</a>
+      <a class="chip" href={links.call}>Call</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; }
+  .lead { margin-top: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  @media (max-width: 900px) { .inner { grid-template-columns: minmax(0, 1fr); } .actions { justify-content: flex-start; } }
+</style>

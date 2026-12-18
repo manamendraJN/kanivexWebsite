@@ -1,0 +1,66 @@
+---
+import Logo from './Logo.astro';
+import { nav, cta, links } from '../content/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header" data-site-header data-theme="dark">
+  <a class="logo" href="/" aria-label="AlderLatch home"><Logo /></a>
+  <nav class="nav glass" id="site-nav" aria-label="Main">
+    {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+  </nav>
+  <a class="head-cta" href={links.book}>{cta.header}</a>
+  <button class="menu-btn glass" type="button" data-menu-button aria-expanded="false" aria-controls="site-nav">Menu</button>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto; z-index: 40; height: var(--head);
+    display: flex; align-items: center; gap: 12px; padding: 0 var(--side);
+    color: var(--color-ink); transition: color 0.3s, background-color 0.3s, box-shadow 0.3s;
+  }
+  .logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; text-decoration: none; border-radius: 10px; }
+  .nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; }
+  .nav a {
+    padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 0.95rem;
+    color: color-mix(in srgb, currentColor 72%, transparent); transition: color 0.2s, background-color 0.2s;
+  }
+  .site-header .nav a { color: var(--color-ink-mute); }
+  .nav a:hover, .nav a[aria-current='page'] { color: var(--color-ink); background: rgba(236, 239, 241, 0.1); }
+  .head-cta {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 500; font-size: 0.95rem; background: var(--color-slate-deep); color: var(--color-ink); border: 1px solid var(--glass-line);
+    transition: background-color 0.2s;
+  }
+  .head-cta:hover { background: #000; }
+  .menu-btn { display: none; min-height: 44px; padding: 0 18px; border-radius: 999px; color: inherit; font: 500 0.95rem var(--font-body); cursor: pointer; }
+  .site-header :focus-visible { border-radius: 999px; }
+
+  /* dark sections further down get a frosted band; the Home story ("clear") keeps the header see-through */
+  .site-header[data-theme='dark'].is-scrolled {
+    background: rgba(13, 19, 24, 0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(236, 239, 241, 0.08);
+  }
+
+  /* over light sections */
+  .site-header[data-theme='light'] { color: var(--color-text); }
+  .site-header[data-theme='light'] .glass { background: rgba(26, 31, 36, 0.05); border-color: rgba(26, 31, 36, 0.12); }
+  .site-header[data-theme='light'] .nav a { color: var(--color-muted); }
+  .site-header[data-theme='light'] .nav a:hover,
+  .site-header[data-theme='light'] .nav a[aria-current='page'] { color: var(--color-text); background: rgba(26, 31, 36, 0.07); }
+  .site-header[data-theme='light'] .head-cta { background: var(--color-text); color: var(--color-paper); border-color: transparent; }
+  .site-header[data-theme='light'].is-scrolled {
+    background: rgba(241, 242, 241, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+
+  @media (max-width: 760px) {
+    .nav, .head-cta { display: none; }
+    .menu-btn { display: inline-flex; align-items: center; }
+    .site-header.is-open .nav {
+      display: flex; flex-direction: column; position: absolute; top: calc(var(--head) - 4px); left: var(--side); right: var(--side);
+      padding: 8px; border-radius: 20px; background: rgba(13, 19, 24, 0.95); border-color: var(--glass-line);
+    }
+    .site-header.is-open .nav a { color: var(--color-ink); padding: 14px 16px; font-size: 1.05rem; }
+  }
+</style>

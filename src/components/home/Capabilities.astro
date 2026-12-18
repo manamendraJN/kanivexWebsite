@@ -1,0 +1,105 @@
+---
+// Scene 4: Capabilities. Software interfaces and project showcases enter a calm, structured composition.
+import InterfaceMock from './InterfaceMock.astro';
+import Placeholder from '../Placeholder.astro';
+import ProjectShowcase from '../ProjectShowcase.astro';
+import { home, ways, examples, projects, cta, links } from '../../content/site';
+const c = home.capabilities;
+---
+
+<section class="caps section" id="services" data-header="light" aria-labelledby="caps-title">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="caps-title">{c.h2}</h2>
+      <p class="lead">{c.lead}</p>
+    </div>
+
+    <div class="split">
+      <div class="mock-col" data-mock><InterfaceMock /></div>
+      <ol class="ways">
+        {ways.map((w) => (
+          <li>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="examples">
+      <h3>{c.examplesTitle}</h3>
+      <p class="flow">
+        {examples.map((e) => <span>{e}</span>)}
+        <span class="end">{c.examplesEnd}</span>
+      </p>
+    </div>
+
+    <div class="work">
+      <div class="work-head">
+        <h3>{c.workTitle}</h3>
+        <a class="text-link" href="/work">See all work</a>
+      </div>
+      <div class="work-grid">
+        {projects.slice(0, 2).map((p) => (
+          <article class="project">
+            {p.shot
+              ? <ProjectShowcase desktop={p.shot} mobile={p.mobile} mobileLabel={p.mobileLabel} />
+              : <Placeholder label={p.image ?? ''} ratio="16 / 10" />}
+            <div class="meta">
+              <h4>{p.name}</h4>
+              {p.placeholder && <span class="tag">Placeholder</span>}
+            </div>
+            <p>{p.business}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="again">
+      <a class="btn" href={links.book}>{cta.main}</a>
+      <a class="text-link" href="/services">More about our services</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .caps { background: var(--color-paper); }
+  .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  .intro .lead { justify-self: end; }
+  .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .ways { list-style: none; margin: 0; padding: 0; }
+  .ways li { padding: 22px 0; border-top: 1px solid var(--color-line); }
+  .ways li:last-child { border-bottom: 1px solid var(--color-line); }
+  .ways h3 { font-size: var(--h3); }
+  .ways p { margin-top: 8px; color: var(--color-muted); }
+  .examples { margin-top: clamp(56px, 7vw, 104px); }
+  .examples h3 { font-size: var(--small); font-family: var(--font-body); font-weight: 500; color: var(--color-muted); letter-spacing: 0; margin-bottom: 16px; }
+  .flow { font: 500 clamp(1.125rem, 1rem + 0.5vw, 1.5rem) / 1.6 var(--font-heading); letter-spacing: -0.01em; max-width: 42em; }
+  .flow span:not(.end)::after { content: ' · '; color: var(--color-accent); }
+  .flow .end { color: var(--color-muted); }
+  .work { margin-top: clamp(56px, 7vw, 104px); }
+  .work-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .work-head h3 { font-size: var(--h3); }
+  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .project .meta { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .project h4 { font: 600 1.125rem/1.3 var(--font-heading); letter-spacing: -0.01em; }
+  .project p { color: var(--color-muted); margin-top: 4px; }
+  .again { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(48px, 6vw, 80px); }
+  @media (max-width: 900px) {
+    .intro, .split { grid-template-columns: minmax(0, 1fr); }
+    .intro .lead { justify-self: start; }
+  }
+  @media (max-width: 600px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  import { gsap, reduce } from '../../scripts/motion';
+  // the example screen tilts up into place as it scrolls in
+  const mock = document.querySelector<HTMLElement>('[data-mock] .mock');
+  if (mock && !reduce) {
+    gsap.fromTo(mock, { rotateX: 16, yPercent: 10, opacity: 0.4 }, {
+      rotateX: 0, yPercent: 0, opacity: 1, ease: 'none',
+      scrollTrigger: { trigger: '[data-mock]', start: 'top 92%', end: 'top 40%', scrub: 0.6 },
+    });
+  }
+</script>

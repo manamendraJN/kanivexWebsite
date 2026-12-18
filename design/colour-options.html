@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanivex colour options</title>
+<meta name="claude:search" content="A comparison page of three colour palettes for a software company website. Each card shows a small sample of the site: a dark cinematic first screen with a frosted menu and quote card, then a light reading section with service tiles and a button, followed by a strip of colour swatches with hex codes and contrast results. Similar to a brand colour board or style tile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pg:light-dark(#F5F5F3,#111213);--ink:light-dark(#17181A,#ECECEA);--soft:light-dark(#55585E,#A9ACB2);--line:light-dark(#DDDDD8,#2A2C2F);--box:light-dark(#FFFFFF,#191A1C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+h1{font-size:clamp(28px,2vw + 16px,40px);line-height:1.1;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;align-items:start}
+.card{background:var(--box);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card.pick{outline:2px solid var(--ink);outline-offset:3px}
+
+/* sample: dark hero */
+.hero{position:relative;min-height:290px;padding:14px;display:flex;flex-direction:column;color:var(--ht);overflow:hidden;
+ background:radial-gradient(70% 75% at 55% 0%,var(--glow) 0%,transparent 70%),var(--hero)}
+.hero::before,.hero::after{content:"";position:absolute;top:-10%;bottom:-10%;width:34%;background:linear-gradient(90deg,var(--hero),color-mix(in srgb,var(--hero) 70%,var(--glow)));opacity:.95;border-radius:0 40% 0 0}
+.hero::before{left:-6%;transform:skewX(-2deg)}
+.hero::after{right:-8%;transform:scaleX(-1) skewX(-2deg);width:30%}
+.hero>*{position:relative;z-index:1}
+.nav{display:flex;align-items:center;gap:6px;font-size:13px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:700;margin-right:auto}
+.logo i{width:16px;height:16px;border:1.5px dashed currentColor;border-radius:4px;opacity:.8}
+.glass{background:color-mix(in srgb,var(--ht) 12%,transparent);border:1px solid color-mix(in srgb,var(--ht) 20%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.links{border-radius:99px;padding:5px 10px;color:var(--ht)}
+.cta{border-radius:99px;padding:5px 10px;background:var(--ht);color:var(--hero);font-weight:600}
+.hb{margin-top:auto;display:flex;gap:10px;align-items:flex-end}
+.hb .t{flex:1.4}
+.hero h2{font-size:22px;line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.hero p{font-size:13px;margin:0 0 10px;color:var(--hm)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:8px 12px;border-radius:99px;background:var(--ht);color:var(--hero)}
+.quote{flex:1;border-radius:12px;padding:10px;font-size:13px;line-height:1.35;color:var(--hm)}
+.quote b{display:block;color:var(--ht);font-weight:600;margin-bottom:4px}
+
+/* sample: light section */
+.sec{background:var(--bg);color:var(--tx);padding:16px}
+.sec h3{font-size:18px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
+.sec p{font-size:14px;color:var(--mu);margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tile{border-radius:10px;padding:10px;font-size:13px;font-weight:600;min-height:64px;border:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
+.tile span{display:block;font-weight:400;color:var(--mu)}
+.s1{background:var(--sf)}.s2{background:var(--rs)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn{font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;background:var(--ac);color:#fff}
+.lnk{font-size:13px;font-weight:600;color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+
+/* swatches + meta */
+.sw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
+.sw div{height:46px}
+.swl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px 10px;font-size:13px;line-height:1.25;padding:14px 16px 0;color:var(--soft)}
+.swl span{display:grid;grid-template-columns:16px 1fr;column-gap:7px;align-items:center}
+.swl i{width:16px;height:16px;border-radius:4px;border:1px solid var(--line);grid-row:span 2}
+.swl b{color:var(--ink);font-weight:600}
+.meta{padding:16px}
+.meta h4{font-size:20px;margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--pg)}
+.meta p{margin:6px 0 0;font-size:15px}
+.meta .from{color:var(--soft)}
+.ok{font-size:13px;color:var(--soft);margin-top:10px!important}
+.note{margin-top:32px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--box);max-width:70ch}
+.note p{margin:0 0 6px}
+.small{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Kanivex: three colour options</h1>
+  <p class="lead">Each card shows the dark first screen and a light reading section in one palette, plus its colours. The layout ideas (frosted menu, quote card, big atmospheric picture) come from the Agent Grove reference. Fonts are chosen in the next step.</p>
+  <div class="grid" id="grid"></div>
+  <div class="note">
+    <p><strong>How to choose:</strong> reply with 1, 2 or 3. You can also mix, for example "1, but with the accent from 3".</p>
+    <p class="small">All headlines and text in the samples are sample text. The logo is a placeholder. The real hero will use a full picture, not the plain shapes shown here.</p>
+  </div>
+</main>
+<script>
+{
+const P=[
+ {n:1,name:'Ledger Blue',pick:true,from:'From ruled account-book paper and blue ballpoint ink, the paper bill books Kanivex replaces.',feel:'Calm, orderly and the most "business" of the three. Blue reads as trust.',
+  hero:'#0C1326',ht:'#E8ECF5',hm:'#A3ACC2',glow:'#4D64B8',bg:'#F3F4F0',sf:'#E6E9E4',rs:'#FFFFFF',tx:'#131A2C',mu:'#4E5567',ac:'#2B46B5',c:'Text 15.7:1 · muted 6.7:1 · button 7.9:1'},
+ {n:2,name:'Tea Country Dawn',from:'From hill-country morning mist and young tea leaves. Closest to the misty, golden mood of Agent Grove.',feel:'Quiet and reassuring, with a sense of steady growth.',
+  hero:'#0E1A16',ht:'#EAF0EA',hm:'#A6B5AC',glow:'#C9AE6E',bg:'#F0F3EE',sf:'#E2E8E0',rs:'#FFFFFF',tx:'#16211B',mu:'#4F5D55',ac:'#2C6A4E',c:'Text 14.8:1 · muted 6.2:1 · button 6.4:1'},
+ {n:3,name:'Monsoon & Laterite',from:'From a monsoon rain sky over Malabe and the red laterite earth of local walls and roads.',feel:'The warmest and most local. Friendly, a little bolder.',
+  hero:'#131B22',ht:'#ECEFF1',hm:'#A9B3BB',glow:'#B9714C',bg:'#F1F2F1',sf:'#E4E6E5',rs:'#FFFFFF',tx:'#1A1F24',mu:'#535A61',ac:'#A9482A',c:'Text 14.8:1 · muted 6.2:1 · button 5.8:1'}
+];
+const sw=p=>[['Hero',p.hero],['Background',p.bg],['Surface',p.sf],['Raised',p.rs],['Text',p.tx],['Muted',p.mu],['Accent',p.ac]];
+document.getElementById('grid').innerHTML=P.map(p=>`
+<article class="card${p.pick?' pick':''}" style="--hero:${p.hero};--ht:${p.ht};--hm:${p.hm};--glow:${p.glow};--bg:${p.bg};--sf:${p.sf};--rs:${p.rs};--tx:${p.tx};--mu:${p.mu};--ac:${p.ac}">
+  <div class="hero" aria-label="Sample first screen">
+    <div class="nav"><span class="logo"><i></i>kanivex</span><span class="links glass">Services · Work · About</span><span class="cta">Contact</span></div>
+    <div class="hb">
+      <div class="t"><h2>Run your whole business on one system</h2><p>Custom software for businesses in Sri Lanka.</p><span class="pill">Book a free consultation</span></div>
+      <div class="quote glass"><b>Client quote</b>A real quote from a client goes here.</div>
+    </div>
+  </div>
+  <div class="sec" aria-label="Sample reading section">
+    <h3>Stock, billing, HR and CRM in one place</h3>
+    <p>Built around how your team already works.</p>
+    <div class="tiles"><div class="tile s1">Stock and billing<span>Surface</span></div><div class="tile s2">HR and payroll<span>Raised</span></div></div>
+    <div class="acts"><span class="btn">Book a free consultation</span><span class="lnk">Message on WhatsApp</span></div>
+  </div>
+  <div class="sw">${sw(p).map(([,h])=>`<div style="background:${h}"></div>`).join('')}</div>
+  <div class="swl">${sw(p).map(([l,h])=>`<span><i style="background:${h}"></i><b>${l}</b>${h}</span>`).join('')}</div>
+  <div class="meta">
+    <h4>${p.n} · ${p.name}${p.pick?'<span class="tag">Recommended</span>':''}</h4>
+    <p class="from">${p.from}</p>
+    <p>${p.feel}</p>
+    <p class="ok">Contrast: ${p.c}. All pass WCAG AA.</p>
+  </div>
+</article>`).join('');
+}
+</script>
+</body>
+</html>

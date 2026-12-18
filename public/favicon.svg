@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="189 124 646 646">
+  <!-- AlderLatch mark on a white tile, traced from design/logo/alderlatch-logo-original.jpg -->
+  <rect x="189" y="124" width="646" height="646" rx="120" fill="#FFFFFF"/>
+  <path fill="#151E24" d="M454 199 H563 L443 476 H544 L578 554 H409 L351 689 H239 Z"/>
+  <path fill="#AF4C2C" d="M580 233 L779 689 H668 L526 358 Z"/>
+  <circle fill="#151E24" cx="510" cy="616" r="27"/>
+  <path fill="#151E24" d="M497 632 H523 L532 689 H487 Z"/>
+</svg>

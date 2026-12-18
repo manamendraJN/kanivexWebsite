@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanivex hero preview</title>
+<meta name="claude:search" content="A preview of a software company's website first screen with a scroll-driven 3D story. Floating invoices, spreadsheets, receipts and chat bubbles drift through a rainy dusk scene, then break into glowing particles that form one dashboard, which opens into six connected modules. Cinematic landing page hero with a frosted menu, contact card and a bottom bar on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#131B22;--slate-deep:#0D1318;--ink:#ECEFF1;--ink-mute:#A9B3BB;
+  --bg:#F1F2F1;--surface:#E4E6E5;--raised:#FFFFFF;--text:#1A1F24;--muted:#535A61;
+  --accent:#A9482A;--accent-hover:#953C21;
+  --h1:clamp(2.25rem,1.5rem + 3vw,4rem);--h2:clamp(1.75rem,1.35rem + 1.5vw,2.75rem);--body:clamp(1rem,.96rem + .2vw,1.125rem);
+  --side:clamp(20px,4vw,48px);--head:72px;
+  --glass:rgba(236,239,241,.08);--glass-line:rgba(236,239,241,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--head)}
+body{margin:0;background:var(--slate);color:var(--ink);font:400 var(--body)/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:var(--h1);line-height:1.08}
+h2{font-size:var(--h2);line-height:1.12}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:999px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;height:var(--head);display:flex;align-items:center;gap:12px;padding:0 var(--side);z-index:20;transition:color .3s}
+.logo{display:flex;align-items:center;gap:10px;font:600 1.25rem/1 Sora,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo i{width:28px;height:28px;border:1.5px dashed currentColor;border-radius:8px;opacity:.75;display:grid;place-items:center;font:500 9px/1 "IBM Plex Sans",sans-serif;font-style:normal;letter-spacing:0}
+.glass{background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav{display:flex;gap:4px;padding:4px;border-radius:999px}
+.nav a{padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.95rem;color:var(--ink-mute);transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:rgba(236,239,241,.08)}
+.head-cta{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;background:var(--slate-deep);border:1px solid var(--glass-line);text-decoration:none;font-weight:500;font-size:.95rem;transition:background .2s}
+.head-cta:hover{background:#000}
+.menu-btn{display:none;height:44px;padding:0 18px;border-radius:999px;color:inherit;font:500 .95rem "IBM Plex Sans",sans-serif;cursor:pointer}
+.top.on-light{color:var(--text)}
+.top.on-light .glass{background:rgba(26,31,36,.05);border-color:rgba(26,31,36,.12)}
+.top.on-light .nav a{color:var(--muted)}
+.top.on-light .nav a:hover{color:var(--text);background:rgba(26,31,36,.06)}
+.top.on-light .head-cta{background:var(--text);color:var(--bg);border-color:transparent}
+
+/* story stage */
+.story{position:relative;height:300svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(60% 50% at 52% 28%,#4a3a33 0%,transparent 70%),var(--slate)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.stage canvas.ready{opacity:1}
+.scrim{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to bottom,rgba(19,27,34,.6) 0%,rgba(19,27,34,0) 150px),
+  linear-gradient(to top,rgba(19,27,34,.92) 0%,rgba(19,27,34,.55) 26%,rgba(19,27,34,0) 52%),
+  radial-gradient(80% 60% at 0% 100%,rgba(19,27,34,.7) 0%,rgba(19,27,34,0) 60%)}
+.cap{position:absolute;left:var(--side);bottom:clamp(64px,9vh,96px);max-width:min(36rem,calc(100% - 2*var(--side)));will-change:opacity,transform}
+.cap p{color:var(--ink-mute);margin:16px 0 0;max-width:46ch}
+.cap.hero p{color:#C9D0D6}
+.cap:not(.hero){opacity:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;transition:background .2s,transform .2s}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:scale(.98)}
+.talk{position:absolute;right:var(--side);bottom:clamp(64px,9vh,96px);width:300px;border-radius:20px;padding:20px}
+.talk h3{margin:0;font:600 1.05rem/1.3 Sora,sans-serif;letter-spacing:-.01em}
+.talk p{margin:6px 0 16px;color:var(--ink-mute);font-size:.95rem}
+.talk .row{display:flex;gap:8px}
+.chip{flex:1;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;background:rgba(236,239,241,.1);border:1px solid var(--glass-line);transition:background .2s}
+.chip:hover{background:rgba(236,239,241,.18)}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels span{position:absolute;left:0;top:0;opacity:0;font-size:.875rem;font-weight:500;color:var(--ink);padding:5px 12px;border-radius:999px;background:rgba(19,27,34,.55);border:1px solid var(--glass-line);white-space:nowrap}
+.labels span.hub{color:#F3C2A6}
+.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:.875rem;color:var(--ink-mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue::after{content:"";width:1px;height:28px;background:linear-gradient(var(--ink-mute),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.pause{position:absolute;right:var(--side);bottom:12px;width:44px;height:44px;border-radius:50%;color:var(--ink-mute);cursor:pointer;display:grid;place-items:center;padding:0}
+.pause:hover{color:var(--ink)}
+.pause i{width:12px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.pause[aria-pressed=true] i{width:0;height:0;border:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+
+/* light section that follows */
+.next{background:var(--bg);color:var(--text);padding:clamp(4rem,3rem + 4vw,7rem) var(--side)}
+.next .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.next h2{grid-column:1 / span 7}
+.next p{grid-column:1 / span 6;color:var(--muted);margin:0}
+.next .note{grid-column:1 / -1;margin-top:40px;padding-top:20px;border-top:1px solid #D3D6D4;font-size:.875rem;color:var(--muted)}
+
+/* phones */
+.mbar{display:none}
+@media (max-width:760px){
+  .nav,.head-cta,.talk{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .top.open .nav{display:flex;flex-direction:column;position:absolute;top:calc(var(--head) - 4px);right:var(--side);left:var(--side);border-radius:20px;padding:8px;background:rgba(19,27,34,.92)}
+  .top.open .nav a{color:var(--ink);padding:14px 16px}
+  .cap{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .pause{bottom:auto;top:calc(var(--head) + 4px)}
+  .actions{display:none}
+  .cue{display:none}
+  .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;padding:6px;border-radius:999px;background:rgba(13,19,24,.82)}
+  .mbar a{height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-weight:600;font-size:.875rem;white-space:nowrap}
+  .mbar .btn{flex:1.9;height:48px;padding:0 10px}
+  .mbar .chip{flex:1;padding:0 8px}
+  .next h2,.next p{grid-column:1 / -1}
+  .next{padding-bottom:120px}
+}
+
+/* reduced motion: no pinning, no drifting; the story reads as a still page */
+.rm .story{height:auto}
+.rm .stage{position:relative}
+.rm .cap:not(.hero){position:static;opacity:1;max-width:44rem;padding:0 var(--side) 56px}
+.rm .steps{display:block;background:var(--slate);padding-top:56px}
+.rm .labels,.rm .cue,.rm .pause{display:none}
+.steps{display:contents}
+</style>
+</head>
+<body>
+<header class="top" id="top-bar">
+  <a class="logo" href="#story" aria-label="Kanivex home"><i aria-hidden="true">logo</i>kanivex</a>
+  <nav class="nav glass" id="main-nav" aria-label="Main">
+    <a href="#next">Services</a><a href="#next">Work</a><a href="#next">About</a><a href="#next">Contact</a>
+  </nav>
+  <a class="head-cta" href="#next">Book a consultation</a>
+  <button class="menu-btn glass" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+</header>
+
+<main>
+  <section class="story" id="story" aria-label="How Kanivex works">
+    <div class="stage" id="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="scrim"></div>
+      <div class="labels" aria-hidden="true">
+        <span>Orders</span><span>Stock</span><span>Staff</span><span>Customers</span><span>Reports</span><span>Payments</span><span class="hub">Your system</span>
+      </div>
+
+      <div class="cap hero" data-range="-1,0,0.07,0.13">
+        <h1>Turn scattered work into one system</h1>
+        <p>Kanivex designs and builds custom software for every kind of business. Based in Malabe, Sri Lanka.</p>
+        <div class="actions"><a class="btn" href="#next">Book a free consultation</a></div>
+      </div>
+      <aside class="talk glass" data-range="-1,0,0.07,0.13" aria-label="Talk to us">
+        <h3>Prefer to talk first?</h3>
+        <p>[Phone number] · [Opening hours]</p>
+        <div class="row"><a class="chip" href="#next">WhatsApp</a><a class="chip" href="#next">Call</a></div>
+      </aside>
+      <div class="cue" data-range="-1,0,0.02,0.06" aria-hidden="true">Scroll</div>
+      <button class="pause glass" id="pause" type="button" aria-pressed="false" aria-label="Pause animation" title="Pause animation"><i aria-hidden="true"></i></button>
+
+      <div class="steps">
+        <div class="cap" data-range="0.15,0.2,0.28,0.33">
+          <h2>Paper bills, Excel sheets, endless messages</h2>
+          <p>Most businesses still run on work done by hand, and the same details get typed again and again.</p>
+        </div>
+        <div class="cap" data-range="0.42,0.48,0.68,0.73">
+          <h2>We bring it all into one system</h2>
+          <p>We learn how your team really works, then build one system around it.</p>
+        </div>
+        <div class="cap" data-range="0.75,0.81,2,2">
+          <h2>Every part connected</h2>
+          <p>An order updates your stock, stock updates your reports, and nobody types the same thing twice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next" id="next">
+    <div class="in">
+      <h2>What we build comes next</h2>
+      <p>This is where the light reading sections begin: capabilities, the four steps to start, and the consultation invitation.</p>
+      <p class="note">Hero preview only. All text is sample text. The logo, phone number and opening hours are placeholders. Module names are examples.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a class="btn" href="#next">Book consultation</a>
+  <a class="chip glass" href="#next">WhatsApp</a>
+  <a class="chip glass" href="#next">Call</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module">
+import { createScene } from './scene.js';
+{
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    root.classList.add('rm');
+    document.getElementById('stage').after(document.querySelector('.steps')); // still story reads top to bottom
+  }
+  const fixedP = new URLSearchParams(location.search).get('p'); // preview helper: ?p=0.5 shows that moment
+
+  const canvas = document.getElementById('scene');
+  const labels = [...document.querySelectorAll('.labels span')];
+  let scene = null;
+  try { scene = createScene(canvas, { reduce, labels, skipIntro: !!fixedP, time: fixedP ? 6 : 0 }); canvas.classList.add('ready'); }
+  catch (err) { console.warn('3D scene unavailable, showing the still background.', err); }
+
+  // captions fade by story progress
+  const faders = [...document.querySelectorAll('[data-range]')].map((el) => ({ el, r: el.dataset.range.split(',').map(Number) }));
+  const fade = (p, [a, b, c, d]) => (p <= a || p >= d) ? 0 : p < b ? (p - a) / (b - a) : p <= c ? 1 : 1 - (p - c) / (d - c);
+  function paint(p) {
+    if (reduce) return;
+    for (const f of faders) {
+      const o = fade(p, f.r);
+      f.el.style.opacity = o.toFixed(3);
+      f.el.style.transform = `translateY(${((1 - o) * 18).toFixed(1)}px)`;
+      f.el.style.visibility = o < 0.02 ? 'hidden' : 'visible';
+    }
+  }
+
+  const state = { p: fixedP ? Number(fixedP) : 0 };
+  let onScreen = true;
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(document.getElementById('stage'));
+
+  if (!reduce && !fixedP && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis) {
+      const lenis = new Lenis();
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+    gsap.to(state, { p: 1, ease: 'none', scrollTrigger: { trigger: '#story', start: 'top top', end: 'bottom bottom', scrub: 0.8 } });
+    addEventListener('load', () => ScrollTrigger.refresh());
+  }
+
+  let failed = false;
+  const frame = () => {
+    paint(state.p);
+    if (!scene || !onScreen || failed) return;
+    try { scene.setProgress(state.p); scene.render(); }
+    catch (err) { failed = true; canvas.classList.remove('ready'); root.dataset.sceneError = String(err && err.message || err); console.warn('3D scene stopped, showing the still background.', err); }
+  };
+  if (window.gsap) gsap.ticker.add(frame); else (function loop() { frame(); requestAnimationFrame(loop); })();
+
+  if (scene && !reduce) {
+    addEventListener('pointermove', (e) => scene.setPointer((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1)), { passive: true });
+  }
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => scene && scene.resize(), 120); });
+
+  // pause control for the moving background
+  const pause = document.getElementById('pause');
+  pause.addEventListener('click', () => {
+    const on = pause.getAttribute('aria-pressed') !== 'true';
+    pause.setAttribute('aria-pressed', String(on));
+    const label = on ? 'Play animation' : 'Pause animation';
+    pause.setAttribute('aria-label', label); pause.title = label;
+    scene && scene.setPaused(on);
+  });
+
+  // phone menu
+  const bar = document.getElementById('top-bar'), menu = document.getElementById('menu-btn');
+  menu.addEventListener('click', () => { const open = !bar.classList.contains('open'); bar.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) { bar.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.focus(); } });
+
+  // header switches to dark text over the light section
+  new IntersectionObserver(([e]) => bar.classList.toggle('on-light', e.isIntersecting), { rootMargin: '0px 0px -92% 0px' }).observe(document.getElementById('next'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { pages, projects } from '../content/site';
+const p = pages.work;
+---
+
+<Base title={p.title} description={p.description}>
+  <PageHero h1={p.h1} lead={p.lead} />
+
+  <section class="section" data-header="light" aria-label="Projects">
+    <div class="wrap">
+      <div class="grid">
+        {projects.map((x) => (
+          <article class:list={['project', { wide: !x.placeholder }]}>
+            {x.shot
+              ? <ProjectShowcase desktop={x.shot} mobile={x.mobile} mobileLabel={x.mobileLabel} variant="feature" />
+              : <Placeholder label={x.image ?? ''} ratio="4 / 3" />}
+            <div class="body">
+              <div class="title">
+                <div class="meta">
+                  <h2>{x.name}</h2>
+                  {x.placeholder && <span class="tag">Placeholder</span>}
+                </div>
+                <p class="biz">{x.business}</p>
+              </div>
+              <div class="text">
+                <p class="sum">{x.summary}</p>
+                {x.covers && (
+                  <>
+                    <h3 class="covers-title">What it handles</h3>
+                    <ul class="covers">{x.covers.map((c) => <li>{c}</li>)}</ul>
+                  </>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) 32px; }
+  .project.wide { grid-column: 1 / -1; }
+  .meta { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  h2 { font-size: var(--h3); }
+  .biz { color: var(--color-accent); font-weight: 500; margin-top: 4px; }
+  .sum { color: var(--color-muted); margin-top: 6px; max-width: 46ch; }
+  /* real projects: screenshot across the page, text in two columns below it */
+  .wide .body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 48px; margin-top: 28px; }
+  .wide .meta { margin-top: 0; }
+  .wide h2 { font-size: var(--h2); }
+  .wide .sum { margin-top: 0; font-size: var(--lead); color: var(--color-text); max-width: 52ch; }
+  .covers-title { margin-top: 24px; font: 600 0.95rem/1.4 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+  .covers { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .covers li { padding: 6px 14px; border-radius: 999px; background: var(--color-raised); border: 1px solid var(--color-line); font-size: 0.95rem; }
+  @media (max-width: 800px) {
+    .grid, .wide .body { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

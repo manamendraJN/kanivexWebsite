@@ -1,0 +1,102 @@
+---
+// One project, shown like a post: the desktop screen in a window frame, with the phone version
+// in a phone frame overlapping its side. Both are served as AVIF/WebP at several widths.
+// Wide spaces get a landscape layout; narrow ones (phones) a square post with the phone in front.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+type Shot = { src: ImageMetadata; alt: string };
+interface Props {
+  desktop: Shot;
+  mobile?: Shot;
+  mobileLabel?: string; // shown in the phone until the phone screenshot exists
+  variant?: 'feature' | 'card';
+}
+const { desktop, mobile, mobileLabel, variant = 'card' } = Astro.props;
+const deskSizes = variant === 'feature' ? '(max-width: 600px) 110vw, (max-width: 1320px) 74vw, 930px' : '(max-width: 600px) 110vw, 450px';
+const phoneSizes = variant === 'feature' ? '(max-width: 600px) 40vw, 220px' : '(max-width: 600px) 40vw, 130px';
+const showPhone = Boolean(mobile || mobileLabel);
+---
+
+<figure class:list={['showcase', variant, { solo: !showPhone }]}>
+  <div class="post">
+    <div class="desk">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <Picture src={desktop.src} alt={desktop.alt} formats={['avif', 'webp']} fallbackFormat="jpg"
+        widths={[...[480, 800, 1200].filter((w) => w < desktop.src.width), desktop.src.width]} sizes={deskSizes} loading="lazy" decoding="async" />
+    </div>
+    {showPhone && (
+      <div class="phone">
+        <div class="screen">
+          {mobile
+            ? <Picture src={mobile.src} alt={mobile.alt} formats={['avif', 'webp']} fallbackFormat="jpg"
+                widths={[...[240, 360, 540, 800].filter((w) => w < mobile.src.width), mobile.src.width]} sizes={phoneSizes} loading="lazy" decoding="async" />
+            : <span class="pending" role="img" aria-label={mobileLabel}>{mobileLabel}</span>}
+        </div>
+        <span class="island" aria-hidden="true"></span>
+      </div>
+    )}
+  </div>
+</figure>
+
+<style>
+  /* sizes are in cqw (percent of the card's width), so the post keeps its proportions at any size */
+  .showcase { container-type: inline-size; margin: 0; }
+  .post {
+    position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 16 / 10;
+    background:
+      radial-gradient(60% 80% at 88% 100%, rgba(185, 113, 76, 0.38), transparent 65%),
+      radial-gradient(50% 60% at 10% 0%, rgba(169, 179, 187, 0.12), transparent 70%),
+      linear-gradient(160deg, #1b252e, #0d1318);
+  }
+  .feature .post { aspect-ratio: 2 / 1; }
+
+  .desk {
+    position: absolute; left: 5cqw; top: 11cqw; width: 74cqw; overflow: hidden;
+    border-radius: 1.4cqw; background: #fff; box-shadow: 0 2cqw 5cqw -1cqw rgba(0, 0, 0, 0.55);
+  }
+  .feature .desk { top: 6cqw; width: 75cqw; border-radius: 1cqw; }
+  .bar { display: flex; gap: 0.6cqw; align-items: center; height: 2.6cqw; padding: 0 1.2cqw; background: #e6eaec; }
+  .feature .bar { height: 2cqw; padding: 0 0.9cqw; gap: 0.45cqw; }
+  .bar i { width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: #c3c9cd; }
+  .feature .bar i { width: 0.6cqw; height: 0.6cqw; }
+  .desk :global(img) { display: block; width: 100%; height: auto; }
+
+  .phone {
+    position: absolute; right: 5cqw; top: 13cqw; width: 20cqw; aspect-ratio: 9 / 19.5;
+    padding: 0.8cqw; border-radius: 3.6cqw; background: #0b1014;
+    box-shadow: 0 0 0 0.25cqw #2a343c, 0 3cqw 6cqw -1cqw rgba(0, 0, 0, 0.7);
+  }
+  .feature .phone { top: 8cqw; width: 17cqw; padding: 0.65cqw; border-radius: 3cqw; }
+  .screen { position: relative; height: 100%; overflow: hidden; border-radius: 2.9cqw; background: #f1f2f1; }
+  .feature .screen { border-radius: 2.4cqw; }
+  .screen :global(picture), .screen :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .island { position: absolute; top: 2cqw; left: 50%; width: 5.5cqw; height: 1.4cqw; transform: translateX(-50%); border-radius: 1cqw; background: #0b1014; }
+  .feature .island { top: 1.7cqw; width: 4.6cqw; height: 1.2cqw; }
+  .pending {
+    display: grid; place-items: center; height: 100%; padding: 1.5cqw; text-align: center;
+    font-size: clamp(0.7rem, 2.2cqw, 0.9rem); line-height: 1.35; color: var(--color-muted);
+    border: 1.5px dashed rgba(83, 90, 97, 0.35); border-radius: inherit;
+  }
+
+  /* without a phone screenshot the desktop sits centred */
+  .solo .desk { left: 8cqw; width: 84cqw; }
+
+  /* narrow cards (phones): a square post, the phone in front on the left,
+     the desktop screen behind it running off the right edge */
+  @container (max-width: 520px) {
+    .post, .feature .post {
+      aspect-ratio: 1 / 1;
+      background:
+        radial-gradient(70% 60% at 20% 100%, rgba(185, 113, 76, 0.4), transparent 70%),
+        linear-gradient(160deg, #1b252e, #0d1318);
+    }
+    .desk, .feature .desk { left: 26cqw; top: 20cqw; width: 110cqw; border-radius: 2cqw; }
+    .bar, .feature .bar { height: 3.6cqw; padding: 0 1.8cqw; gap: 0.9cqw; }
+    .bar i, .feature .bar i { width: 1.2cqw; height: 1.2cqw; }
+    .phone, .feature .phone { left: 7cqw; right: auto; top: 11cqw; width: 37cqw; padding: 1.3cqw; border-radius: 6.5cqw; }
+    .screen, .feature .screen { border-radius: 5.4cqw; }
+    .island, .feature .island { top: 3.4cqw; width: 10cqw; height: 2.6cqw; border-radius: 2cqw; }
+    .pending { font-size: 0.8rem; }
+    .solo .desk { left: 5cqw; width: 90cqw; }
+  }
+</style>

@@ -1,0 +1,7 @@
+---
+// A clearly labelled stand-in for a real photo or screenshot. Replace with <Image> once the real file exists.
+interface Props { label: string; ratio?: string; class?: string }
+const { label, ratio = '4 / 3', class: cls = '' } = Astro.props;
+---
+
+<div class:list={['placeholder-box', cls]} role="img" aria-label={label} style={`aspect-ratio: ${ratio}`}>{label}</div>
