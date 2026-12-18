@@ -1,0 +1,73 @@
+---
+// Scene 5: Journey. Four steps light up one by one as the visitor scrolls; a line draws between them.
+import { home, steps, cta, links } from '../../content/site';
+const j = home.journey;
+---
+
+<section class="journey section" data-header="light" aria-labelledby="journey-title">
+  <div class="wrap split">
+    <div class="aside">
+      <div class="sticky">
+        <h2 id="journey-title">{j.h2}</h2>
+        <p class="lead">{j.lead}</p>
+        <a class="btn" href={links.book}>{cta.main}</a>
+      </div>
+    </div>
+    <ol class="steps" data-steps>
+      <span class="rail" aria-hidden="true"><span class="fill" data-fill></span></span>
+      {steps.map((s, i) => (
+        <li class="step" data-step>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3><span class="sr">Step {i + 1}: </span>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .journey { background: var(--color-surface); }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+  .sticky { position: sticky; top: calc(var(--head) + 40px); }
+  .sticky .lead { margin: 20px 0 32px; }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 88px); }
+  .rail { position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; background: var(--color-line); }
+  .fill { position: absolute; inset: 0; background: var(--color-accent); transform-origin: top; transform: scaleY(1); }
+  .step { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .num {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1;
+    background: var(--color-raised); border: 2px solid var(--color-line); font: 600 1.125rem var(--font-heading);
+    transition: background-color 0.4s, border-color 0.4s, color 0.4s;
+  }
+  .step h3 { font-size: var(--h3); padding-top: 9px; }
+  .step p { margin-top: 10px; color: var(--color-muted); max-width: 42ch; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* once the script runs, steps start dim and light up in turn */
+  .steps.is-live .step { opacity: 0.38; transition: opacity 0.5s var(--ease); }
+  .steps.is-live .step.is-on { opacity: 1; }
+  .step.is-on .num, .steps:not(.is-live) .num { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .sticky { position: static; margin-bottom: 16px; }
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, reduce } from '../../scripts/motion';
+  const list = document.querySelector<HTMLElement>('[data-steps]');
+  const fill = document.querySelector<HTMLElement>('[data-fill]');
+  if (list && fill && !reduce) {
+    list.classList.add('is-live');
+    gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: list, start: 'top 65%', end: 'bottom 65%', scrub: 0.5 } });
+    list.querySelectorAll<HTMLElement>('[data-step]').forEach((step) => {
+      ScrollTrigger.create({
+        trigger: step, start: 'top 68%', end: 'max',
+        onEnter: () => step.classList.add('is-on'),
+        onLeaveBack: () => step.classList.remove('is-on'),
+      });
+    });
+  }
+</script>

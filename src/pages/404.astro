@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { cta, links } from '../content/site';
+---
+
+<Base title="Page not found | AlderLatch" description="This page does not exist. Go back to the AlderLatch home page." noindex>
+  <PageHero h1="This page does not exist" lead="The link may be old, or the address may have a typo.">
+    <div class="actions">
+      <a class="btn" href="/">Go to the home page</a>
+      <a class="chip" href={links.book}>{cta.main}</a>
+    </div>
+  </PageHero>
+</Base>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+</style>

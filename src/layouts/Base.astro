@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site, contact, phones } from '../content/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
+
+// LocalBusiness data: only real values, so empty contact fields are left out
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description: site.description,
+  url: Astro.site?.href,
+  image: ogImage.href,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.locality,
+    addressCountry: site.countryCode,
+    ...(contact.street ? { streetAddress: contact.street } : {}),
+  },
+  logo: new URL('/brand/alderlatch-logo.png', Astro.site).href,
+  ...(phones[0] ? { telephone: phones[0].intl } : {}),
+  ...(contact.email ? { email: contact.email } : {}),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#131B22" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-sora" preload={[{ weight: '600' }]} />
+    <Font cssVariable="--font-plex" preload={[{ weight: '400' }]} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+    <script>
+      import '../scripts/motion';
+    </script>
+    <style>
+      .skip {
+        position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px; border-radius: 999px;
+        background: var(--color-raised); color: var(--color-text); font-weight: 600; text-decoration: none;
+        transform: translateY(-160%); transition: transform 0.2s;
+      }
+      .skip:focus { transform: none; }
+    </style>
+  </body>
+</html>

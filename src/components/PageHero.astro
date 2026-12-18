@@ -1,0 +1,23 @@
+---
+// Dark opening band for inner pages: the same slate and laterite light as the Home story, without the 3D.
+interface Props { h1: string; lead: string; compact?: boolean }
+const { h1, lead, compact = false } = Astro.props;
+---
+
+<section class:list={['page-hero dark glow grain', { compact }]} data-header="dark">
+  <div class="wrap">
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    display: flex; align-items: flex-end; min-height: min(64svh, 600px);
+    padding: calc(var(--head) + clamp(3.5rem, 7vw, 7rem)) 0 clamp(3rem, 5vw, 5rem);
+  }
+  .compact { min-height: 0; padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+  h1 { max-width: 16ch; }
+  .lead { margin-top: 20px; }
+</style>

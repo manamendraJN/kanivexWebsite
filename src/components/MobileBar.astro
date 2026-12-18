@@ -1,0 +1,24 @@
+---
+import { cta, links } from '../content/site';
+---
+
+<nav class="mbar" aria-label="Quick contact">
+  <a class="btn" href={links.book}>{cta.short}</a>
+  <a class="chip" href={links.whatsapp}>WhatsApp</a>
+  <a class="chip" href={links.call}>Call</a>
+</nav>
+
+<style>
+  .mbar { display: none; }
+  @media (max-width: 760px) {
+    .mbar {
+      display: flex; gap: 8px; position: fixed; z-index: 35; left: 12px; right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 6px; border-radius: 999px;
+      background: rgba(13, 19, 24, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      color: var(--color-ink); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    }
+    .mbar a { min-height: 48px; white-space: nowrap; font-size: 0.875rem; font-weight: 600; }
+    .mbar .btn { flex: 1.9; padding: 0 10px; }
+    .mbar .chip { flex: 1; padding: 0 8px; }
+  }
+</style>

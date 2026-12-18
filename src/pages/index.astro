@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import StoryHero from '../components/home/StoryHero.astro';
+import Capabilities from '../components/home/Capabilities.astro';
+import Journey from '../components/home/Journey.astro';
+import Conversion from '../components/home/Conversion.astro';
+import { home } from '../content/site';
+---
+
+<Base title={home.title}>
+  <StoryHero />
+  <Capabilities />
+  <Journey />
+  <Conversion />
+</Base>

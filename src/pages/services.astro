@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Journey from '../components/home/Journey.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { pages, ways, examples, home } from '../content/site';
+const p = pages.services;
+---
+
+<Base title={p.title} description={p.description}>
+  <PageHero h1={p.h1} lead={p.lead} />
+
+  <section class="section" data-header="light" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title" class="sr-only">How we can help</h2>
+      <ul class="ways">
+        {ways.map((w) => (
+          <li>
+            <h3>{w.title}</h3>
+            <div>
+              <p class="text">{w.text}</p>
+              <p class="good"><span>Good for</span>{w.goodFor}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section examples" data-header="light" aria-labelledby="ex-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="ex-title">{home.capabilities.examplesTitle}</h2>
+        <p class="lead">These are examples, not a limit. If your business runs on it, we can build it.</p>
+      </div>
+      <ul class="grid">
+        {examples.map((e) => <li>{e}</li>)}
+        <li class="more">{home.capabilities.examplesEnd}</li>
+      </ul>
+    </div>
+  </section>
+
+  <Journey />
+  <CtaBand />
+</Base>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ways { list-style: none; margin: 0; padding: 0; }
+  .ways li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 48px; padding: clamp(28px, 4vw, 48px) 0; border-top: 1px solid var(--color-line); }
+  .ways li:last-child { border-bottom: 1px solid var(--color-line); }
+  .ways h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .text { font-size: var(--lead); max-width: 46ch; }
+  .good { margin-top: 14px; color: var(--color-muted); }
+  .good span { display: inline-block; margin-right: 10px; padding: 2px 10px; border-radius: 999px; background: var(--color-surface); color: var(--color-text); font-size: var(--small); font-weight: 500; }
+  .examples { background: var(--color-raised); }
+  .head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px; align-items: end; margin-bottom: 40px; }
+  .head .lead { justify-self: end; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-line); }
+  .grid li { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--color-line); font: 500 1.125rem/1.4 var(--font-heading); letter-spacing: -0.01em; }
+  .grid li.more { color: var(--color-accent); }
+  @media (max-width: 900px) {
+    .ways li, .head { grid-template-columns: minmax(0, 1fr); }
+    .head .lead { justify-self: start; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
